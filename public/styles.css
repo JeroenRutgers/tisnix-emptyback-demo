@@ -1,0 +1,64 @@
+/* ---------- Design tokens ---------- */
+:root{
+  --bg:#f7f7f8;
+  --panel:#ffffff;
+  --ink:#0f172a;         /* slate-900 */
+  --muted:#6b7280;       /* gray-500 */
+  --line:#e5e7eb;        /* gray-200 */
+  --brand:#ea580c;       /* TisNix oranje */
+  --brand-600:#ea580c;
+  --brand-700:#c94c0a;
+  --ring: rgba(234,88,12,.35);
+  --shadow: 0 6px 24px rgba(15,23,42,.06), 0 2px 6px rgba(15,23,42,.05);
+  --radius: 16px;
+}
+
+*{box-sizing:border-box}
+html,body{padding:0;margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial}
+a{text-decoration:none;color:inherit}
+
+/* ---------- Layout ---------- */
+.container{max-width:1120px;margin:0 auto;padding:24px}
+.header{position:sticky;top:0;backdrop-filter:saturate(180%) blur(8px);background:rgba(255,255,255,.85);border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 24px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{font-weight:800;font-size:24px;color:var(--brand)}
+.logo-sub{font-size:12px;color:var(--muted);margin-top:-4px}
+
+/* ---------- Hero ---------- */
+.hero{padding:28px 24px}
+.hero-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.h-title{font-size:28px;font-weight:700;margin:0}
+.h-sub{color:var(--muted);margin:6px 0 0}
+
+/* ---------- Components ---------- */
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:10px 14px;font-weight:600;border:1px solid var(--line);background:#fff}
+.btn:hover{background:#fafafa}
+.btn--brand{background:var(--brand-600);border-color:var(--brand-600);color:#fff}
+.btn--brand:hover{background:var(--brand-700)}
+.btn--ghost{border-color:#fce7db;color:#9a4c26;background:#fff5ef}
+.btn--ghost:hover{background:#ffece1}
+
+.tabs{display:inline-flex;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.tab{padding:10px 14px;font-weight:600;border-right:1px solid var(--line);font-size:14px}
+.tab:last-child{border-right:none}
+.tab--active{background:var(--brand);color:#fff;border-right-color:transparent}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+.grid{display:grid;gap:16px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:860px){.hero-inner{flex-direction:column;align-items:flex-start}.grid-2{grid-template-columns:1fr}}
+
+.label{font-weight:600;color:#111827;font-size:14px}
+.input{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;background:#fff}
+.input:focus{outline:none;box-shadow:0 0 0 4px var(--ring)}
+
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.badge{font-size:12px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);color:#334155;background:#f8fafc}
+.badge--brand{border-color:#ffd9c3;background:#fff6f1;color:#a53f0a}
+
+.score{font:600 12px/1 ui-sans-serif;color:#475569}
+.score strong{font-size:14px;color:#111827;margin-left:6px}
+
+/* Footer */
+.foot{color:var(--muted);font-size:12px;padding:8px 0 24px}
